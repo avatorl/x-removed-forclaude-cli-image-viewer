@@ -2,7 +2,7 @@
 
 The prompt only carries a placeholder such as "[Image #15]"; Claude Code keeps the pasted
 file at %TEMP%\\claude\\<id>\\<session_id>\\images\\15.<ext>. This hook maps each placeholder
-to its file and adds it to the pane, labelled "user".
+to its file and adds it to the pane with --source user.
 
 Images the agent works with are NOT shown automatically: the agent runs show_image.py
 itself, only for images it wants the user to review (see SKILL.md).

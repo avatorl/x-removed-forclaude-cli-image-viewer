@@ -174,10 +174,15 @@ function Draw {
     try { $sixel = [IO.File]::ReadAllText([string]$it.six) } catch { continue }
     $need = [Math]::Ceiling([double]$it.h / $cellH) + 1    # image rows + caption row
     if (($used + $need) -gt $rows -and $i -gt $script:top) { break }
+    # After a Sixel image the terminal leaves the cursor on the text row holding the
+    # image's bottom edge; move to the next row so the caption never covers the image.
     $out.Write($sixel)
-    if ($it.source -eq 'user') { $label = 'user' } else { $label = 'agent' }
-    # The caption is an OSC 8 hyperlink to the original file: Ctrl+Click opens it.
-    $out.Write("${e}[90m${e}]8;;$($it.uri)${e}\[$($i + 1)] $($it.name)${e}]8;;${e}\ ($label)${e}[0m`r`n")
+    $out.Write("`r`n")
+    # Caption "[n] u|a name" in dark grey, except the letter: green u = the user's image,
+    # white a = shown by the agent. The name is an OSC 8 hyperlink to the original file,
+    # so Ctrl+Click opens it.
+    if ($it.source -eq 'user') { $who = "${e}[32mu" } else { $who = "${e}[97ma" }
+    $out.Write("${e}[90m[$($i + 1)] $who${e}[90m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
     $used += $need
     $shown = $i
   }

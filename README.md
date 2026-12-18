@@ -12,8 +12,9 @@ your conversation:
   the pane shows what matters to you.
 - **Ask to see any image file**: "show me `screenshot.png`".
 
-Under each image you'll see its name and who added it: `(user)` for yours, `(agent)` for
-Claude's. The pane keeps the last 9 images, newest on top, and your typing stays in
+Under each image you'll see its number, who added it and its name, for example
+`[1] u photo.png` for yours (a green **u** for user) and `[2] a chart.png` for Claude's
+(a white **a** for agent). The pane keeps the last 9 images, newest on top, and your typing stays in
 Claude's pane.
 
 Nothing leaves your computer: no network access, no telemetry.
