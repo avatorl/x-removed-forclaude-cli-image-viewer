@@ -7,8 +7,8 @@
     "url": "https://github.com/avatorl"
   },
   "license": "MIT",
-  "homepage": "https://github.com/avatorl/claude-cli-image-viewer",
-  "repository": "https://github.com/avatorl/claude-cli-image-viewer",
+  "homepage": "https://github.com/avatorl/forclaude-cli-image-viewer",
+  "repository": "https://github.com/avatorl/forclaude-cli-image-viewer",
   "icon": ".claude-plugin/icon.png",
   "network": {
     "hosts": []
