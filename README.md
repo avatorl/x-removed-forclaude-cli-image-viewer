@@ -30,7 +30,7 @@ Nothing leaves your computer: no network access, no telemetry.
 In Claude Code, run:
 
 ```
-/plugin marketplace add avatorl/image-viewer
+/plugin marketplace add avatorl/claude-cli-image-viewer
 /plugin install image-viewer@avatorl
 ```
 
@@ -149,7 +149,7 @@ Exit code 0 on success, 1 on error (one line on stderr), 2 on bad arguments.
 
 ```
 claude plugin validate .
-claude plugin marketplace add D:/path/to/image-viewer
+claude plugin marketplace add D:/path/to/claude-cli-image-viewer
 claude plugin install image-viewer@avatorl
 ```
 
