@@ -179,10 +179,11 @@ function Draw {
     $out.Write($sixel)
     $out.Write("`r`n")
     # Caption "[n] name". The number's colour says who added the image: green = the user,
-    # white = shown by the agent. The name, in dark grey, is an OSC 8 hyperlink to the
+    # white = shown by the agent. The name, in mid grey (256-colour 248: between the light
+    # grey of plain text and the footer's dark grey), is an OSC 8 hyperlink to the
     # original file, so Ctrl+Click opens it.
     if ($it.source -eq 'user') { $color = '32' } else { $color = '97' }
-    $out.Write("${e}[${color}m[$($i + 1)]${e}[90m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
+    $out.Write("${e}[${color}m[$($i + 1)]${e}[38;5;248m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
     $used += $need
     $shown = $i
   }

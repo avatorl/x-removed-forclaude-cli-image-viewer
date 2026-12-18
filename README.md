@@ -107,6 +107,7 @@ which Windows Terminal supports from version 1.22.
 |---|---|
 | `.claude-plugin/plugin.json` | Plugin manifest |
 | `.claude-plugin/marketplace.json` | Lets this repository be added as a marketplace |
+| `.claude-plugin/icon.png` | Plugin icon |
 | `hooks/hooks.json` | Registers `hook.py` for `UserPromptSubmit` |
 | `hook.py` | Finds pasted images and adds them to the pane (standard library only) |
 | `skills/show-image/SKILL.md` | Tells Claude when and how to show an image |
