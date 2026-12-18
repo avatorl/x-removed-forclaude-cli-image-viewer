@@ -178,11 +178,11 @@ function Draw {
     # image's bottom edge; move to the next row so the caption never covers the image.
     $out.Write($sixel)
     $out.Write("`r`n")
-    # Caption "[n] u|a name" in dark grey, except the letter: green u = the user's image,
-    # white a = shown by the agent. The name is an OSC 8 hyperlink to the original file,
-    # so Ctrl+Click opens it.
-    if ($it.source -eq 'user') { $who = "${e}[32mu" } else { $who = "${e}[97ma" }
-    $out.Write("${e}[90m[$($i + 1)] $who${e}[90m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
+    # Caption "[n] name". The number's colour says who added the image: green = the user,
+    # white = shown by the agent. The name, in dark grey, is an OSC 8 hyperlink to the
+    # original file, so Ctrl+Click opens it.
+    if ($it.source -eq 'user') { $color = '32' } else { $color = '97' }
+    $out.Write("${e}[${color}m[$($i + 1)]${e}[90m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
     $used += $need
     $shown = $i
   }
