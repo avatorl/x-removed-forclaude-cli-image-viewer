@@ -2,6 +2,8 @@
 
 **See images while you work with Claude Code on Windows.**
 
+![Claude Code on the left, the image-viewer pane on the right showing three photos Claude chose, with blue captions](docs/screenshot.png)
+
 Claude Code can read images, but it can't show them to you in the terminal. This plugin
 adds a narrow side pane to Windows Terminal where the images appear, right next to
 your conversation:
@@ -108,6 +110,7 @@ which Windows Terminal supports from version 1.22.
 | `.claude-plugin/plugin.json` | Plugin manifest |
 | `.claude-plugin/marketplace.json` | Lets this repository be added as a marketplace |
 | `.claude-plugin/icon.png` | Plugin icon |
+| `docs/screenshot.png` | Screenshot for this README |
 | `hooks/hooks.json` | Registers `hook.py` for `UserPromptSubmit` |
 | `hook.py` | Finds pasted images and adds them to the pane (standard library only) |
 | `skills/show-image/SKILL.md` | Tells Claude when and how to show an image |
