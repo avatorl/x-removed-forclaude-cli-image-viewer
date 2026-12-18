@@ -6,7 +6,7 @@
   whenever that file changes.
 
   Keys:  Up/Down or mouse wheel  scroll one image
-         Space / B               scroll three images down / up
+         PgDn / PgUp, Space / B  scroll three images down / up
          Home / End              first / last image
          1-9                     open that image in the default image viewer
          Ctrl+C                  close the pane
@@ -55,7 +55,7 @@ function Write-Geometry {
 # while the pane was starting must still close it.
 
 Write-Heartbeat
-try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}   # footer uses arrow characters
+try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}   # file names may be non-ASCII
 try { [Console]::CursorVisible = $false } catch {}
 
 # Alternate screen: no scrollback to get in the way. Mode 1007 ("alternate scroll"):
@@ -201,9 +201,8 @@ function Draw {
   }
   # Footer, dark grey, after a blank line: which images are visible, then the keys.
   $out.Write("`r`n")
-  $arrows = [string][char]0x2191 + [string][char]0x2193
   if ($n -gt 0) { $range = "$($script:top + 1)-$($shown + 1) of $n" } else { $range = '0 of 0' }
-  $out.Write("${e}[90m$range | $arrows scroll${e}[0m`r`n")
+  $out.Write("${e}[90m$range | PgUp PgDn scroll${e}[0m`r`n")
   $out.Write("${e}[90m1-9 view | Ctrl+C close${e}[0m")
 }
 
@@ -242,7 +241,7 @@ try {
       switch ($k.Key) {
         'DownArrow' { $top++ }
         'UpArrow'   { $top-- }
-        'PageDown'  { $top += 3 }     # only if Windows Terminal does not take the key
+        'PageDown'  { $top += 3 }
         'PageUp'    { $top -= 3 }
         'Spacebar'  { $top += 3 }
         'Home'      { $top = 0 }

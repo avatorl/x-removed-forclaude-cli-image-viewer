@@ -48,7 +48,7 @@ In the pane:
 | Do this | To |
 |---|---|
 | Mouse wheel, or ↑ ↓ | scroll through the images |
-| Space / B | jump three images down / up |
+| PgDn / PgUp, or Space / B | jump three images down / up |
 | Home / End | go to the first / last image |
 | 1–9 | open that image full size in your image viewer |
 | Ctrl+Click a name | open that image full size |

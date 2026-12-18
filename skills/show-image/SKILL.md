@@ -72,6 +72,6 @@ gives the pasted file's path, show it with `--source user`, since the user paste
 
 ## Pane keys (only to answer questions)
 
-Up/Down or mouse wheel: scroll. Space / B: scroll three. Home / End: first / last.
+Up/Down or mouse wheel: scroll. PgDn / PgUp or Space / B: scroll three. Home / End: first / last.
 1-9: open that image in the default image viewer. Ctrl+Click a name: open the file.
 Ctrl+C in the pane, or asking Claude: close the pane.
