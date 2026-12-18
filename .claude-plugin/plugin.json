@@ -1,0 +1,19 @@
+{
+  "name": "image-viewer",
+  "version": "1.0.0",
+  "description": "See images in Claude Code on Windows: a Windows Terminal side pane (Sixel) shows pasted images automatically and images Claude wants you to review. Windows only; needs Python with Pillow.",
+  "author": {
+    "name": "avatorl",
+    "url": "https://github.com/avatorl"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/avatorl/image-viewer",
+  "repository": "https://github.com/avatorl/image-viewer",
+  "keywords": [
+    "images",
+    "sixel",
+    "windows-terminal",
+    "screenshots",
+    "windows"
+  ]
+}

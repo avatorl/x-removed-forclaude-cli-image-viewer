@@ -1,0 +1,17 @@
+{
+  "name": "avatorl",
+  "owner": {
+    "name": "avatorl",
+    "url": "https://github.com/avatorl"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by avatorl"
+  },
+  "plugins": [
+    {
+      "name": "image-viewer",
+      "source": "./",
+      "description": "See images in Claude Code on Windows, in a Windows Terminal side pane (Sixel)."
+    }
+  ]
+}
