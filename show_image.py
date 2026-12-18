@@ -413,7 +413,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     group.add_argument("--close", action="store_true", help="close the pane")
     group.add_argument("--clear", action="store_true", help="remove all images from the stack")
     ap.add_argument("--source", choices=("user", "agent"), default="agent",
-                    help="who added it, shown by the colour of its number: user (pasted or asked for) or agent (shown for review)")
+                    help="who added it, shown by the colour of its caption: user (green: a pasted image) or agent (blue: shown by Claude)")
     ap.add_argument("--max-width", type=int, default=400, help="image width limit in pixels")
     ap.add_argument("--max-height", type=int, default=140, help="image height limit in pixels")
     ap.add_argument("--size", type=float, default=0.2, help="pane width as a fraction of the window")

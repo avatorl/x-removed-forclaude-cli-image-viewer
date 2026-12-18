@@ -165,29 +165,42 @@ function Draw {
   if ($script:top -lt 0) { $script:top = 0 }
   Clear-Host
   $rows  = [Console]::WindowHeight
-  $used  = 2                      # the two footer lines
+  $used  = 3                      # a blank line and the two footer lines
   $shown = $script:top - 1
   $out   = [Console]::Out
+  $row   = 1                      # screen row (1-based) where the next image starts
   if ($n -eq 0) { $out.Write("${e}[90mNo images yet${e}[0m`r`n") }
   for ($i = $script:top; $i -lt $n; $i++) {
     $it = $list[$i]
     try { $sixel = [IO.File]::ReadAllText([string]$it.six) } catch { continue }
-    $need = [Math]::Ceiling([double]$it.h / $cellH) + 1    # image rows + caption row
+    # Rows for the image, and blank space above it: the image is pushed down by whole
+    # Sixel bands (6 px) so it sits at the bottom of its rows, right above its caption,
+    # with at least one band of space between it and the caption above.
+    $h = [int]$it.h
+    $imgRows = [Math]::Ceiling($h / $cellH)
+    $pad = [Math]::Floor(($imgRows * $cellH - $h) / 6)
+    if ($pad -lt 1) { $imgRows++; $pad = [Math]::Floor(($imgRows * $cellH - $h) / 6) }
+    $need = $imgRows + 1                                   # image rows + caption row
     if (($used + $need) -gt $rows -and $i -gt $script:top) { break }
-    # After a Sixel image the terminal leaves the cursor on the text row holding the
-    # image's bottom edge; move to the next row so the caption never covers the image.
+    # A "-" right after the raster attributes moves down one band before any pixels.
+    $sixel = [regex]::Replace($sixel, '^(\x1bPq"[0-9;]+)', ('$1' + ('-' * $pad)))
     $out.Write($sixel)
-    $out.Write("`r`n")
-    # Caption "[n] name". The number's colour says who added the image: green = the user,
-    # white = shown by the agent. The name, in mid grey (256-colour 248: between the light
-    # grey of plain text and the footer's dark grey), is an OSC 8 hyperlink to the
-    # original file, so Ctrl+Click opens it.
-    if ($it.source -eq 'user') { $color = '32' } else { $color = '97' }
-    $out.Write("${e}[${color}m[$($i + 1)]${e}[38;5;248m ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
+    # Where the terminal leaves the cursor after a Sixel image depends on how the image's
+    # last 6-pixel band meets the text rows. Put the caption on the row right below the
+    # image explicitly, so it neither covers the image nor leaves a gap.
+    $capRow = $row + $imgRows
+    if ($capRow -le $rows) { $out.Write("${e}[${capRow};1H") } else { $out.Write("`r`n") }
+    # Caption "[n] name". Its colour says who added the image: green = pasted by the user,
+    # blue = shown by the agent. The name is an OSC 8 hyperlink to the original file,
+    # so Ctrl+Click opens it.
+    if ($it.source -eq 'user') { $color = '32' } else { $color = '94' }
+    $out.Write("${e}[${color}m[$($i + 1)] ${e}]8;;$($it.uri)${e}\$($it.name)${e}]8;;${e}\${e}[0m`r`n")
     $used += $need
+    $row = $capRow + 1
     $shown = $i
   }
-  # Footer, dark grey: which images are visible, then the keys.
+  # Footer, dark grey, after a blank line: which images are visible, then the keys.
+  $out.Write("`r`n")
   $arrows = [string][char]0x2191 + [string][char]0x2193
   if ($n -gt 0) { $range = "$($script:top + 1)-$($shown + 1) of $n" } else { $range = '0 of 0' }
   $out.Write("${e}[90m$range | $arrows scroll${e}[0m`r`n")

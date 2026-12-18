@@ -8,8 +8,8 @@ allowed-tools: Bash(python "${CLAUDE_PLUGIN_ROOT}/show_image.py":*)
 
 Claude Code cannot display images in the chat. This plugin shows them in a narrow
 Windows Terminal pane next to Claude: up to 9 images, newest on top as #1. The colour of
-each image's `[#]` shows who put it there: green for the user (`--source user`), white for
-Claude (`--source agent`).
+each image's caption (`[#] name`) shows how it got there: green for images the user
+pasted (added by the plugin's hook), blue for every image Claude shows.
 
 ## Decide whether to show an image
 
@@ -23,7 +23,7 @@ Show it when the user needs their own eyes on it:
 
 Do NOT show it when:
 
-- The user pasted it. The plugin's hook already showed it, with a green number.
+- The user pasted it. The plugin's hook already showed it, with a green caption.
 - It was only an input to your own work: a screenshot you took to check a page, an image you
   read to analyse, intermediate files, test fixtures, icons found while searching.
 - It is already in the pane and nothing changed. Show it again only if the user asks.
@@ -36,12 +36,13 @@ Run with the Bash tool, exactly as written, with the image path in double quotes
 
 | Situation | Command |
 |---|---|
-| You want the user to review, confirm or choose | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" "<path>" --source agent` |
-| The user asked to see an image file | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" "<path>" --source user` |
+| Show an image (for review, a choice, or because the user asked to see it) | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" "<path>" --source agent` |
 | Open the pane with the current images | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" --open` |
 | Close the pane | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" --close` |
 | Remove all images | `python "${CLAUDE_PLUGIN_ROOT}/show_image.py" --clear` |
 
+- Always use `--source agent`, also when the user asked to see a file. `--source user`
+  (green) is only for pasted images; the hook adds those.
 - The image must be a file on disk (PNG, JPEG, GIF, BMP, WebP, TIFF, ICO). If it exists only in
   a tool result, save it to a file first. For SVG or PDF, render it to PNG first.
 - Showing an image that is already in the pane moves it to #1, so a repeat run is harmless.
@@ -67,7 +68,7 @@ The script prints one line. Report it to the user in one line, and retry at most
 | `Windows Terminal (wt.exe) not found` | The plugin only works in Windows Terminal on Windows. |
 
 If a pasted image did not appear, check `%TEMP%\claude-show-image\hook.log`. If the message
-gives the pasted file's path, show it with `--source user`.
+gives the pasted file's path, show it with `--source user`, since the user pasted it.
 
 ## Pane keys (only to answer questions)
 
